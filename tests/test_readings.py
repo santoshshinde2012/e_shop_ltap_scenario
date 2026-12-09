@@ -1,4 +1,4 @@
-"""The article's central claim: 3 of 12, and which 3."""
+"""The central claim: 3 of 12, and which 3."""
 
 from __future__ import annotations
 

@@ -97,7 +97,7 @@ def _decision_block(report: ScenarioReport) -> list[str]:
 
 
 def render_text(report: ScenarioReport) -> str:
-    """The human report — this is what the article quotes."""
+    """The human report — this is the output the README quotes."""
     blocks: list[list[str]] = [
         ["=== E-Shop — what LTAP actually retires ===", ""],
         _governed_block(report.governed),

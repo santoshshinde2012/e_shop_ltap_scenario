@@ -9,4 +9,4 @@ handles file paths passed through `--data-dir` — please **do not open a public
 private vulnerability reporting on this repository ("Security" tab → "Report a vulnerability"), or
 contact the maintainer through the GitHub profile. You will get an acknowledgement within a few days.
 
-Development dependencies are kept current by Dependabot (`.github/dependabot.yml`).
+Development dependencies are kept current by Dependabot (`.github/dependabot.yml`, pip only).

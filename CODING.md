@@ -16,7 +16,7 @@ absolute — it resolves both here and in the standalone repo.
   `build_service()` and nowhere else
 - `from __future__ import annotations`, type hints everywhere, `@dataclass(frozen=True)` for value
   objects, relative imports inside the package, no secrets, one-line docstrings that say *why*
-- Tests lock the article's numbers — 3 of 12, the `{J01, J02, J03}` set, 480 s / 0.2 s / 15.1 s,
+- Tests lock the scenario's numbers — 3 of 12, the `{J01, J02, J03}` set, 480 s / 0.2 s / 15.1 s,
   $18,000 and $12,800, the `pilot` level — not internals. "Expected output" in the README is
   pasted from a real run.
 

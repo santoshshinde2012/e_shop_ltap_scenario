@@ -2,7 +2,7 @@
 
 ``e-shop-ltap`` prints the inventory three ways, the staleness paths, the sync-tier cost and
 the decision the answers add up to. Exit code 0 only when the governed reading retires at
-least one job and every naive reading disagrees with it — the article's claim, as a check.
+least one job and every naive reading disagrees with it — the central claim, as a check.
 """
 
 from __future__ import annotations
