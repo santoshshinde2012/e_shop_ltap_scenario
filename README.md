@@ -1,12 +1,10 @@
 # e_shop_ltap_scenario
 
-[![CI](https://github.com/santoshshinde2012/e_shop_ltap_scenario/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshshinde2012/e_shop_ltap_scenario/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/buymeacoffee-black?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/santoshshin)
 
-**Count what LTAP actually retires from a pipeline inventory.** Companion code for *The Second Copy
-Problem: What LTAP Actually Removes*.
+**Count what LTAP actually retires from a pipeline inventory.**
 
 Databricks announced LTAP under the banner "the end of pipelines". The interesting question is not
 whether the architecture is real — it is *which of your scheduled jobs would actually stop running*.
@@ -123,7 +121,7 @@ Nothing in the rule reads the job's *name*. That is deliberate.
 | Path | Purpose |
 |---|---|
 | `src/e_shop_ltap/data/*.csv` | The E-Shop scenario — jobs, latency stages, cost lines, the five answers. Synthetic. |
-| `src/e_shop_ltap/models.py` | Frozen dataclasses. Every number the article quotes is reported through one. |
+| `src/e_shop_ltap/models.py` | Frozen dataclasses. Every number the demo reports goes through one. |
 | `src/e_shop_ltap/protocols.py` | `RetirementRule`, `InventoryRepository`, `DecisionPolicy` — the only types orchestration knows |
 | `src/e_shop_ltap/repository.py` | The one module that reads files |
 | `src/e_shop_ltap/rules/second_copy.py` | The governed rule: no outside data, no change in meaning |
@@ -134,7 +132,7 @@ Nothing in the rule reads the job's *name*. That is deliberate.
 | `src/e_shop_ltap/inventory_service.py` | Orchestration only |
 | `src/e_shop_ltap/render.py` | Text and JSON |
 | `src/e_shop_ltap/cli.py` | Composition root — the only place concretes are wired |
-| `tests/` | 22 tests locking the article's numbers |
+| `tests/` | 22 tests locking the scenario's numbers |
 | `docs/architecture.md` | How the pieces fit, and why the rule is shaped this way |
 
 Adding a fourth reading is a new class in `rules/` plus one line in `build_service()`.

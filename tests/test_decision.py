@@ -1,4 +1,4 @@
-"""The five-question walk, including the readings the article does not print."""
+"""The five-question walk, including the readings the demo does not print."""
 
 from __future__ import annotations
 

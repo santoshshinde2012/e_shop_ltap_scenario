@@ -1,4 +1,4 @@
-"""Value objects. Every number the article quotes is reported through one of these."""
+"""Value objects. Every number the demo reports goes through one of these."""
 
 from __future__ import annotations
 

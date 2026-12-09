@@ -1,4 +1,4 @@
-.PHONY: help setup test lint format typecheck check demo demo-json sample build clean
+.PHONY: help setup test lint format typecheck check demo demo-json sample sample-check build clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -26,13 +26,16 @@ format: ## Auto-format with ruff
 typecheck: ## mypy --strict on the package
 	$(BIN)/mypy
 
-check: lint typecheck test ## Everything CI runs
+check: lint typecheck test sample-check ## Lint, types, tests and the sample output
 
 demo: ## Print the inventory three ways
 	$(BIN)/e-shop-ltap
 
 demo-json: ## Machine-readable report only
 	$(BIN)/e-shop-ltap --json
+
+sample-check: ## Fail if docs/sample_output.txt differs from a real run
+	$(BIN)/e-shop-ltap | diff -u docs/sample_output.txt -
 
 sample: ## Refresh docs/sample_output.txt from a real run
 	$(BIN)/e-shop-ltap > docs/sample_output.txt

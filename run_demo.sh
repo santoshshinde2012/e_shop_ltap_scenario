@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command: venv -> install -> tests -> demo. The article's gate runs this exact script.
+# One command: venv -> install -> tests -> demo.
 set -euo pipefail
 cd "$(dirname "$0")"
 

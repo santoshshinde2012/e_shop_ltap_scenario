@@ -1,6 +1,6 @@
-"""Where the seed data lives and what the article's baseline claims are.
+"""Where the seed data lives and what the baseline claims are.
 
-Change these and the tests fail, which is the point: the article quotes this file's run.
+Change these and the tests fail, which is the point: the README quotes this file's run.
 """
 
 from __future__ import annotations

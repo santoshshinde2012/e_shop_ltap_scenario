@@ -1,4 +1,4 @@
-"""The staleness budget and the money, both quoted in the article."""
+"""The staleness budget and the money, both quoted in the README."""
 
 from __future__ import annotations
 
