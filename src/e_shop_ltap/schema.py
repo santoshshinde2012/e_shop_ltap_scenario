@@ -16,7 +16,7 @@ COST_CSV: Final = DATA_DIR / "sync_cost.csv"
 ANSWERS_CSV: Final = DATA_DIR / "decision_answers.csv"
 
 # Keywords a name-matching scan would look for. Deliberately the list a reasonable
-# engineer would write in ten seconds — which is why it gets the right count and the
+# engineer would write in ten seconds, which is why it gets the right count and the
 # wrong jobs.
 SYNC_NAME_KEYWORDS: Final = ("cdc", "debezium", "sync", "merge", "replicat", "mirror")
 

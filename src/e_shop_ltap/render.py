@@ -21,7 +21,7 @@ def _minutes(seconds: float) -> str:
 def _governed_block(reading: InventoryReading) -> list[str]:
     lines = [reading.label, f"  Retires {reading.retired_count} of {reading.total}:"]
     lines += _job_lines(reading)
-    lines.append(f"  Keeps {len(reading.kept)} — ingestion, transforms, quality tests, features, reporting.")
+    lines.append(f"  Keeps {len(reading.kept)}: ingestion, transforms, quality tests, features, reporting.")
     return lines
 
 
@@ -34,7 +34,7 @@ def _comparison_block(comparison: ReadingComparison) -> list[str]:
     else:
         verdict = "wrong count"
 
-    lines = [reading.label, f"  Retires {reading.retired_count} of {reading.total} — {verdict}."]
+    lines = [reading.label, f"  Retires {reading.retired_count} of {reading.total}: {verdict}."]
     for job in comparison.wrongly_retired[:3]:
         lines.append(f"    would retire  {job.job_id}  {job.name}")
     if len(comparison.wrongly_retired) > 3:
@@ -97,9 +97,9 @@ def _decision_block(report: ScenarioReport) -> list[str]:
 
 
 def render_text(report: ScenarioReport) -> str:
-    """The human report — this is the output the README quotes."""
+    """The human report: this is the output the README quotes."""
     blocks: list[list[str]] = [
-        ["=== E-Shop — what LTAP actually retires ===", ""],
+        ["=== E-Shop: what LTAP actually retires ===", ""],
         _governed_block(report.governed),
         [""],
     ]

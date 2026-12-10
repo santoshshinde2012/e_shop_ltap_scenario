@@ -1,6 +1,6 @@
 # How this fits together
 
-The demo answers one question — *which of these jobs would actually stop running?* — and it answers
+The demo answers one question, *which of these jobs would actually stop running?*, and it answers
 it three ways so the comparison is visible rather than asserted.
 
 ## The flow
@@ -12,7 +12,7 @@ data/*.csv
 CsvInventoryRepository        the only module that touches the filesystem
    │  Job, LatencyStage, CostLine, Answer   (frozen dataclasses)
    ▼
-ScenarioService               orchestration only — knows protocols, not classes
+ScenarioService               orchestration only, knows protocols, not classes
    ├── SecondCopyRule         the governed reading
    ├── EndOfPipelinesRule ┐   the two naive readings, held against the governed one
    ├── NameKeywordRule    ┘
@@ -39,9 +39,9 @@ of the data flow:
 
 Both halves are load-bearing.
 
-- Drop the first half and every ingestion job looks retirable — a supplier feed does not transform
+- Drop the first half and every ingestion job looks retirable: a supplier feed does not transform
   anything, but the lakehouse would simply not have that data without it.
-- Drop the second half and every transform looks retirable — a currency normalisation reads and
+- Drop the second half and every transform looks retirable: a currency normalisation reads and
   writes the same lakehouse, but the rows that come out mean something different from the rows that
   went in.
 
@@ -68,13 +68,13 @@ says "right count, wrong list" when they disagree. The distinction is the point.
 The simple story is "eight minutes becomes nothing". The model refuses to tell it. There are two
 different LTAP paths and they behave differently:
 
-- the **feature path** — a streaming feature into a Lakebase-backed online store — is sub-second;
-- the **analytical path** — a Postgres commit becoming readable on Delta — waits for a managed change
+- the **feature path**, a streaming feature into a Lakebase-backed online store, is sub-second;
+- the **analytical path**, a Postgres commit becoming readable on Delta, waits for a managed change
   data feed to flush, which happens on an interval measured in seconds, not milliseconds.
 
 Modeling them as one number would hide the thing worth knowing: the interval did not disappear, it
 changed owner. `LatencyPath.dominant_stage` exists so the report always says which stage is actually
-costing you the time — today that is the five-minute merge window, and after a migration it is
+costing you the time: today that is the five-minute merge window, and after a migration it is
 someone else's flush.
 
 ## Extending it

@@ -10,7 +10,7 @@ make setup
 make check
 ```
 
-`make check` runs ruff (lint + format), `mypy --strict`, and pytest with a 90% coverage floor —
+`make check` runs ruff (lint + format), `mypy --strict`, and pytest with a 90% coverage floor.
 Run it before you push; nothing runs it for you on GitHub. `make sample-check` confirms that
 `docs/sample_output.txt` still matches a real run, and `make build` checks that the package builds.
 
@@ -23,7 +23,7 @@ Run it before you push; nothing runs it for you on GitHub. `make sample-check` c
   concrete class, something is in the wrong place.
 - **Value objects are frozen dataclasses.** Nothing in the report should be mutable after it is built.
 - **Tests lock the scenario's numbers**, not internals. If you change the data or a rule, update the
-  tests *and* run `make sample` so `docs/sample_output.txt` matches a real run — `make sample-check` diffs them.
+  tests *and* run `make sample` so `docs/sample_output.txt` matches a real run: `make sample-check` diffs them.
 - Keep docstrings to one line where one line will do, and make it say *why*.
 
 ## Changing the scenario
