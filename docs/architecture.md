@@ -50,7 +50,7 @@ the sync tier, and it is exactly what one shared copy of the data removes.
 
 `TransformKind.changes_meaning` encodes the second half. `copy` and `compare` return `False`;
 `derive`, `aggregate` and `validate` return `True`. A validation job is worth a word here: it emits
-no new rows, but it produces a judgement about them that nothing else in the platform produces, so
+no new rows, but it produces a judgment about them that nothing else in the platform produces, so
 shared storage does not retire it.
 
 ## Why the keyword scan is in the repo
@@ -72,7 +72,7 @@ different LTAP paths and they behave differently:
 - the **analytical path** — a Postgres commit becoming readable on Delta — waits for a managed change
   data feed to flush, which happens on an interval measured in seconds, not milliseconds.
 
-Modelling them as one number would hide the thing worth knowing: the interval did not disappear, it
+Modeling them as one number would hide the thing worth knowing: the interval did not disappear, it
 changed owner. `LatencyPath.dominant_stage` exists so the report always says which stage is actually
 costing you the time — today that is the five-minute merge window, and after a migration it is
 someone else's flush.
