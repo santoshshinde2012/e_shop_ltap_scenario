@@ -12,7 +12,7 @@ class SecondCopyRule:
     would not otherwise have, so shared storage cannot retire it. A job that dedupes
     orders or normalises currency changes meaning, so shared storage cannot retire that
     either. What is left copies rows between two stores, or proves the two stores still
-    agree — and both of those disappear when there is one store.
+    agree, and both of those disappear when there is one store.
     """
 
     label = "Second-copy rule (what the job does, not what it is called)"

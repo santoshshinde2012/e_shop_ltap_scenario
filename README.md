@@ -7,7 +7,7 @@
 **Count what LTAP actually retires from a pipeline inventory.**
 
 Databricks announced LTAP under the banner "the end of pipelines". The interesting question is not
-whether the architecture is real — it is *which of your scheduled jobs would actually stop running*.
+whether the architecture is real: it is *which of your scheduled jobs would actually stop running*.
 This repo answers that for one worked scenario, three ways, and lets you point the same rules at
 your own job list.
 
@@ -18,12 +18,12 @@ Delta lakehouse. Same list, three ways of reading it:
 
 | Reading | Retires | Verdict |
 |---|---:|---|
-| **Second-copy rule** — what the job *does* | **3 of 12** | the sync tier, and nothing else |
-| Headline reading — "the end of pipelines" | 12 of 12 | wrong count, by nine |
-| Name keyword scan — grep the schedule | 3 of 12 | **right count, wrong list** |
+| **Second-copy rule**: what the job *does* | **3 of 12** | the sync tier, and nothing else |
+| Headline reading: "the end of pipelines" | 12 of 12 | wrong count, by nine |
+| Name keyword scan: grep the schedule | 3 of 12 | **right count, wrong list** |
 
 The third row is the one worth sitting with. A keyword scan lands on the same number as the governed
-rule, so it survives a planning meeting — but it retires `J07 Silver: returns and refunds merge`
+rule, so it survives a planning meeting, but it retires `J07 Silver: returns and refunds merge`
 because the name says "merge", and it keeps `J03 Nightly reconciliation` because the name never says
 "sync". You would delete a business transform and keep a job whose only purpose is proving that two
 copies still match.
@@ -54,24 +54,24 @@ pip install -e ".[dev]" && e-shop-ltap
 Pasted from a real run. `make check` diffs it against `docs/sample_output.txt`:
 
 ```
-=== E-Shop — what LTAP actually retires ===
+=== E-Shop: what LTAP actually retires ===
 
 Second-copy rule (what the job does, not what it is called)
   Retires 3 of 12:
     J01  Debezium CDC connector (Postgres -> Kafka)
     J02  Spark merge into gold.orders
     J03  Nightly reconciliation of row counts and sums
-  Keeps 9 — ingestion, transforms, quality tests, features, reporting.
+  Keeps 9: ingestion, transforms, quality tests, features, reporting.
 
 Headline reading ("the end of pipelines")
-  Retires 12 of 12 — wrong count.
+  Retires 12 of 12: wrong count.
     would retire  J04  Supplier catalogue feed ingest
     would retire  J05  Carrier tracking feed ingest
     would retire  J06  Silver: order dedupe and currency normalisation
     ... and 6 more that keep the data trustworthy
 
 Name keyword scan (grep the schedule)
-  Retires 3 of 12 — right count, wrong list.
+  Retires 3 of 12: right count, wrong list.
     would retire  J07  Silver: returns and refunds merge
     would keep    J03  Nightly reconciliation of row counts and sums
 ```
@@ -84,11 +84,11 @@ with it. If a change ever makes the naive readings correct, the demo fails.
 
 ## What else the run prints
 
-**Staleness, committed write to the read that acts on it (p95).** Today's CDC path is 480 s — eight
+**Staleness, committed write to the read that acts on it (p95).** Today's CDC path is 480 s, eight
 minutes, and 300 of those seconds are just waiting for the next merge window. The LTAP feature path
 is 0.2 s. The LTAP analytical path is 15.1 s, because a managed change data feed still flushes on an
 interval. Neither is zero, and that is the honest headline: the sync did not vanish, it moved into
-the storage layer where you no longer operate it — and no longer see it.
+the storage layer where you no longer operate it, and no longer see it.
 
 **Sync tier, monthly.** $18,000 across four line items. Net $12,800 once you subtract what replaces
 it. A cost saving that ignores the replacement is not a cost saving.
@@ -100,7 +100,7 @@ with governance as a precondition because agents read these tables.
 
 ```bash
 mkdir my-platform && cp src/e_shop_ltap/data/*.csv my-platform/
-# edit my-platform/jobs.csv — one row per scheduled job
+# edit my-platform/jobs.csv: one row per scheduled job
 e-shop-ltap --data-dir my-platform
 e-shop-ltap --data-dir my-platform --json | jq '.governed.retired_count'
 ```
@@ -109,7 +109,7 @@ e-shop-ltap --data-dir my-platform --json | jq '.governed.retired_count'
 
 | Column | Meaning |
 |---|---|
-| `transform_kind` | `copy`, `compare`, `derive`, `aggregate` or `validate` — `copy` and `compare` change nothing about meaning |
+| `transform_kind` | `copy`, `compare`, `derive`, `aggregate` or `validate`: `copy` and `compare` change nothing about meaning |
 | `external_input` | `true` when the job brings in data the lakehouse would not otherwise have |
 | `source`, `target` | which stores it moves data between |
 | `downstream` | semicolon-separated job ids that depend on it |
@@ -120,9 +120,9 @@ Nothing in the rule reads the job's *name*. That is deliberate.
 
 | Path | Purpose |
 |---|---|
-| `src/e_shop_ltap/data/*.csv` | The E-Shop scenario — jobs, latency stages, cost lines, the five answers. Synthetic. |
+| `src/e_shop_ltap/data/*.csv` | The E-Shop scenario: jobs, latency stages, cost lines, the five answers. Synthetic. |
 | `src/e_shop_ltap/models.py` | Frozen dataclasses. Every number the demo reports goes through one. |
-| `src/e_shop_ltap/protocols.py` | `RetirementRule`, `InventoryRepository`, `DecisionPolicy` — the only types orchestration knows |
+| `src/e_shop_ltap/protocols.py` | `RetirementRule`, `InventoryRepository`, `DecisionPolicy`: the only types orchestration knows |
 | `src/e_shop_ltap/repository.py` | The one module that reads files |
 | `src/e_shop_ltap/rules/second_copy.py` | The governed rule: no outside data, no change in meaning |
 | `src/e_shop_ltap/rules/name_keyword.py` | The keyword scan, and why it is dangerous rather than merely wrong |
@@ -131,7 +131,7 @@ Nothing in the rule reads the job's *name*. That is deliberate.
 | `src/e_shop_ltap/decision.py` | The five-question walk as a policy |
 | `src/e_shop_ltap/inventory_service.py` | Orchestration only |
 | `src/e_shop_ltap/render.py` | Text and JSON |
-| `src/e_shop_ltap/cli.py` | Composition root — the only place concretes are wired |
+| `src/e_shop_ltap/cli.py` | Composition root: the only place concretes are wired |
 | `tests/` | 22 tests locking the scenario's numbers |
 | `docs/architecture.md` | How the pieces fit, and why the rule is shaped this way |
 
@@ -150,11 +150,11 @@ output against a real run, and `make build` builds the wheel.
 
 ## About the numbers
 
-Every E-Shop figure is **synthetic** — a placeholder for a measurement you take on your own
+Every E-Shop figure is **synthetic**: a placeholder for a measurement you take on your own
 platform. The vendor-reported latencies the model uses (a sub-second streaming feature path, a
 change data feed that flushes on an interval) are hypotheses until you benchmark them on your own
 mix. The point of the code is the *method*, not the numbers.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT: see [LICENSE](LICENSE).

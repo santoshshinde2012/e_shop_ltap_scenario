@@ -26,7 +26,7 @@ class TransformKind(StrEnum):
 
 @dataclass(frozen=True)
 class Job:
-    """One scheduled job, described by what it observably does — not by what it is called."""
+    """One scheduled job, described by what it observably does, not by what it is called."""
 
     job_id: str
     name: str
@@ -61,7 +61,7 @@ class InventoryReading:
 
 @dataclass(frozen=True)
 class ReadingComparison:
-    """A reading held against the governed one — the two ways a reading can be wrong."""
+    """A reading held against the governed one: the two ways a reading can be wrong."""
 
     reading: InventoryReading
     count_matches: bool

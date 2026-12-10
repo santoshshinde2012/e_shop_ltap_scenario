@@ -1,4 +1,4 @@
-"""``python -m e_shop_ltap`` — the same entry point as the ``e-shop-ltap`` script."""
+"""``python -m e_shop_ltap``: the same entry point as the ``e-shop-ltap`` script."""
 
 from __future__ import annotations
 
