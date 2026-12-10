@@ -51,7 +51,7 @@ pip install -e ".[dev]" && e-shop-ltap
 
 ## Expected output
 
-Pasted from a real run, and checked in CI against `docs/sample_output.txt`:
+Pasted from a real run. `make check` diffs it against `docs/sample_output.txt`:
 
 ```
 === E-Shop — what LTAP actually retires ===
@@ -145,8 +145,8 @@ make check     # ruff, mypy --strict, pytest with a 90% coverage floor
 make sample    # refresh docs/sample_output.txt after an intentional change
 ```
 
-CI runs the same checks on Python 3.11 through 3.14, builds the wheel, installs it clean, and
-diffs the committed sample output against a real run.
+There is no hosted CI. `make check` runs these locally, including the diff of the committed sample
+output against a real run, and `make build` builds the wheel.
 
 ## About the numbers
 
@@ -155,6 +155,6 @@ platform. The vendor-reported latencies the model uses (a sub-second streaming f
 change data feed that flushes on an interval) are hypotheses until you benchmark them on your own
 mix. The point of the code is the *method*, not the numbers.
 
-## Licence
+## License
 
 MIT — see [LICENSE](LICENSE).
